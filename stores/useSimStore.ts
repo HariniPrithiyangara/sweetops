@@ -11,6 +11,7 @@ import {
   UserRole,
 } from "@/lib/sim/types";
 import { formatSimClock } from "@/lib/format";
+import { type DemoAccount } from "@/lib/sim/auth";
 
 const INITIAL_MINUTES = 10 * 60 + 30; // 10:30 AM
 
@@ -68,6 +69,7 @@ const INITIAL_SALES_HISTORY: SaleRecord[] = [
 ];
 
 interface SimState {
+  currentUser: { name: string; email: string; role: UserRole } | null;
   role: UserRole;
   branchId: BranchId;
   theme: ThemeMode;
@@ -83,6 +85,8 @@ interface SimState {
   searchQuery: string;
 
   setRole: (role: UserRole) => void;
+  loginUser: (account: DemoAccount) => void;
+  logoutUser: () => void;
   setBranch: (branchId: BranchId) => void;
   setTheme: (theme: ThemeMode) => void;
   setDensity: (density: DensityMode) => void;
@@ -98,6 +102,7 @@ interface SimState {
 }
 
 export const useSimStore = create<SimState>((set) => ({
+  currentUser: null,
   role: "owner",
   branchId: "all",
   theme: "light",
@@ -118,6 +123,20 @@ export const useSimStore = create<SimState>((set) => ({
         role === "cashier" ? "cashier" : state.density === "cashier" ? "owner" : state.density;
       return { role, density: nextDensity };
     }),
+
+  loginUser: (account) =>
+    set({
+      currentUser: {
+        name: account.name,
+        email: account.email,
+        role: account.role,
+      },
+      role: account.role,
+      branchId: account.defaultBranch,
+      density: account.role === "cashier" ? "cashier" : "owner",
+    }),
+
+  logoutUser: () => set({ currentUser: null }),
 
   setBranch: (branchId) => set({ branchId }),
   setTheme: (theme) => set({ theme }),

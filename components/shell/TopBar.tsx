@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import {
   Bell,
   Bot,
+  LogOut,
   Menu,
   Moon,
   Search,
@@ -27,7 +29,10 @@ interface TopBarProps {
 }
 
 export function TopBar({ onOpenMobileNav }: TopBarProps) {
+  const router = useRouter();
   const {
+    currentUser,
+    logoutUser,
     branchId,
     setBranch,
     role,
@@ -244,8 +249,14 @@ export function TopBar({ onOpenMobileNav }: TopBarProps) {
               <div
                 role="menu"
                 aria-label="User role switcher"
-                className="absolute right-0 z-50 mt-2 w-56 rounded-[var(--radius-lg)] border border-border bg-card p-2 shadow-[var(--shadow-elevated)]"
+                className="absolute right-0 z-50 mt-2 w-60 rounded-[var(--radius-lg)] border border-border bg-card p-2 shadow-[var(--shadow-elevated)]"
               >
+                {currentUser && (
+                  <div className="mb-1.5 border-b border-border px-2.5 pb-2">
+                    <p className="text-xs font-semibold text-foreground">{currentUser.name}</p>
+                    <p className="text-[11px] text-muted-foreground">{currentUser.email}</p>
+                  </div>
+                )}
                 <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Switch Role
                 </p>
@@ -270,6 +281,20 @@ export function TopBar({ onOpenMobileNav }: TopBarProps) {
                     {role === r && <span className="text-[10px]">Active</span>}
                   </button>
                 ))}
+                <div className="mt-1.5 border-t border-border pt-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logoutUser();
+                      setUserOpen(false);
+                      router.push("/login");
+                    }}
+                    className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-xs font-semibold text-danger hover:bg-danger-bg/60 cursor-pointer"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Sign Out / Login Page</span>
+                  </button>
+                </div>
               </div>
             )}
           </div>
