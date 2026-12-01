@@ -1,0 +1,148 @@
+:root,
+[data-theme="light"] {
+  --surface-bg: #fbf6ec;
+  --surface-card: #fffdf8;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f3ece0;
+  --surface-nav: #0f4c3a;
+  --surface-nav-hover: #145e48;
+
+  --ink: #1e1b16;
+  --ink-muted: #5c5346;
+  --ink-on-nav: #fbf6ec;
+  --ink-on-nav-muted: #c8dfd7;
+
+  --primary: #f29a1f;
+  --primary-hover: #df8812;
+  --primary-foreground: #1e1b16;
+  --primary-text: #9a5804;
+
+  --secondary: #0f4c3a;
+  --secondary-hover: #0c3d2f;
+  --secondary-foreground: #fbf6ec;
+
+  --success: #0f4c3a;
+  --success-bg: #e6f2ee;
+  --success-text: #0b3b2d;
+
+  --warning: #9a5804;
+  --warning-bg: #fdf0d5;
+  --warning-text: #7a4402;
+
+  --danger: #7a1f2b;
+  --danger-bg: #f9e8ea;
+  --danger-text: #6b1924;
+
+  --info: #1e4e79;
+  --info-bg: #e9f2fa;
+  --info-text: #163c5e;
+
+  --border: #e4dac8;
+  --border-strong: #cbbca2;
+  --ring: #0f4c3a;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 20px;
+
+  --shadow-soft: 0 1px 2px rgba(30, 27, 22, 0.05), 0 4px 12px rgba(30, 27, 22, 0.04);
+  --shadow-elevated: 0 4px 16px rgba(30, 27, 22, 0.08), 0 12px 32px rgba(30, 27, 22, 0.06);
+}
+
+[data-theme="kitchen-dark"] {
+  --surface-bg: #16130f;
+  --surface-card: #211c16;
+  --surface-elevated: #2a231c;
+  --surface-muted: #262019;
+  --surface-nav: #0b3a2c;
+  --surface-nav-hover: #104d3b;
+
+  --ink: #fbf6ec;
+  --ink-muted: #c7bdb0;
+  --ink-on-nav: #fbf6ec;
+  --ink-on-nav-muted: #b7d6cc;
+
+  --primary: #f29a1f;
+  --primary-hover: #f5aa3d;
+  --primary-foreground: #16130f;
+  --primary-text: #f5b04d;
+
+  --secondary: #156850;
+  --secondary-hover: #1b7f62;
+  --secondary-foreground: #fbf6ec;
+
+  --success: #34d399;
+  --success-bg: #11352a;
+  --success-text: #6ee7b7;
+
+  --warning: #f5b04d;
+  --warning-bg: #3a2a12;
+  --warning-text: #fcd34d;
+
+  --danger: #f87171;
+  --danger-bg: #3d141b;
+  --danger-text: #fca5a5;
+
+  --info: #60a5fa;
+  --info-bg: #152b42;
+  --info-text: #93c5fd;
+
+  --border: #362e24;
+  --border-strong: #4d4234;
+  --ring: #f29a1f;
+
+  --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 6px 20px rgba(0, 0, 0, 0.45), 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Usage context density tokens */
+[data-density="owner"] {
+  --density-gap: 1rem;
+  --density-card-pad: 1.25rem;
+  --density-target-min: 38px;
+  --density-font-scale: 1;
+}
+
+[data-density="cashier"] {
+  --density-gap: 1rem;
+  --density-card-pad: 1rem;
+  --density-target-min: 56px;
+  --density-font-scale: 1.05;
+}
+
+[data-density="kitchen"] {
+  --density-gap: 1.25rem;
+  --density-card-pad: 1.5rem;
+  --density-target-min: 48px;
+  --density-font-scale: 1.15;
+}
+
+/* Status pulse animation (disabled under prefers-reduced-motion) */
+@keyframes sweetops-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(242, 154, 31, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(242, 154, 31, 0);
+  }
+}
+
+.animate-status-pulse {
+  animation: sweetops-pulse 1.6s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-status-pulse {
+    animation: none !important;
+  }
+}
